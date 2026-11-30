@@ -1,0 +1,15 @@
+
+const express= require("express");
+
+
+
+const {protect}= require("../middleware/authmiddleware");
+
+const {admin}= require("../middleware/adminmiddleware");
+const {getProducts,getProductById,createProduct,updateProduct,deleteProduct}= require("../controller/productController.js");
+const router= express.Router();
+// all product 
+router.route("/").get(getProducts).post(protect,admin,createProduct);
+// specific product
+router.route("/:id").get(getProductById).put(protect,admin,updateProduct).delete(protect,admin,deleteProduct);
+module.exports= router;
